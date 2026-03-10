@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  backend:
+    name: Backend Build & Test
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: paperstudio
+          POSTGRES_PASSWORD: paperstudio_test
+          POSTGRES_DB: paperstudio_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+      
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+      
+      - name: Install dependencies
+        working-directory: backend
+        run: npm ci
+      
+      - name: Build
+        working-directory: backend
+        run: npm run build
+      
+      - name: Lint
+        working-directory: backend
+        run: npm run lint || true
+      
+      # Add tests when implemented
+      # - name: Test
+      #   working-directory: backend
+      #   run: npm test
+      #   env:
+      #     DATABASE_URL: postgresql://paperstudio:paperstudio_test@localhost:5432/paperstudio_test
+      #     REDIS_HOST: localhost
+      #     GEMINI_API_KEY: test_key
+
+  frontend:
+    name: Frontend Build & Test
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+      
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+      
+      - name: Build
+        working-directory: frontend
+        run: npm run build
+      
+      - name: Lint
+        working-directory: frontend
+        run: npm run lint || true
+      
+      # Add tests when implemented
+      # - name: Test
+      #   working-directory: frontend
+      #   run: npm test
+
+  docker:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Build compile worker image
+        working-directory: backend
+        run: docker build -f Dockerfile.compile-worker -t paperstudio-compile-worker:test .
+

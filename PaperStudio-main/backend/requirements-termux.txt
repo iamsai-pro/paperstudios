@@ -1,0 +1,87 @@
+#
+# PaperStudio – Termux setup & OPTIONAL Python deps
+#
+# IMPORTANT:
+# - The **backend server is Node.js**, not Python.
+# - This file is ONLY for optional Python tooling/scripts.
+# - Running `pip install -r requirements-termux.txt` will NOT install
+#   Node packages like `fastify`, `@supabase/supabase-js`, etc.
+#
+# To get a fully working backend on Termux, do this:
+#   1) Install Node.js:
+#        pkg update
+#        pkg install nodejs-lts
+#   2) Clone/copy the repo and install backend deps:
+#        cd ~/PaperStudio/backend
+#        npm install
+#   3) Start the backend:
+#        npm run dev
+#   4) (Optional) Install these Python packages:
+#        pip install -r requirements-termux.txt
+#
+# Python version: 3.9+ required (3.10+ recommended; Termux: pkg install python).
+#
+# ============================================================================
+# LaTeX compiler (system package, not pip)
+# ============================================================================
+# ============================================================================
+# LaTeX compiler (system package, not pip)
+# ============================================================================
+# For local pdflatex on Termux, install TeX Live:
+#
+#   pkg install texlive-installer
+#   termux-install-tl
+#   # Choose a scheme at the menu (e.g. "small" to save space).
+#   texlinks
+#   source $PREFIX/etc/profile.d/texlive.sh
+#
+# Then pdflatex will be on PATH. Restart the shell if needed.
+# Alternative: use web-based LaTeX (no local install):
+#   USE_OVERLEAF_CLSI=true and OVERLEAF_CLSI_URL or LATEX_COMPILE_ENDPOINT in .env
+#
+# ============================================================================
+# Other Termux notes
+# ============================================================================
+# - If psycopg2-binary fails, install Termux Postgres and use:
+#   pkg install postgresql
+#   then: pip install psycopg2  (builds against system libpq)
+# - Optional heavy packages (pandas, numpy) are commented out by default;
+#   uncomment if you need them and have enough storage.
+#
+# This file lists Python packages only (pip install -r requirements-termux.txt).
+#
+
+########## Core utilities ##########
+python-dotenv>=1.0.0,<2
+requests>=2.28.0,<3
+
+########## LaTeX-related tooling ##########
+pylatex>=1.4.0
+latexcodec>=3.0.0
+
+########## PDF processing (optional on Termux) ##########
+PyPDF2>=3.0.0
+# pdfplumber has heavier deps; uncomment if needed
+# pdfplumber>=0.11.0
+
+########## Data / DB (optional) ##########
+# Uncomment if you use Python scripts that need Postgres.
+# Prefer: pkg install postgresql then pip install psycopg2
+# psycopg2-binary>=2.9.0
+
+########## API / scraping (optional) ##########
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+
+########## Dev / CLI (optional) ##########
+rich>=13.0.0
+typer>=0.12.0
+click>=8.0.0
+
+########## Testing (optional) ##########
+# pytest>=8.0.0
+# black>=24.0.0
+# flake8>=7.0.0
+
+########## Async (optional) ##########
+aiohttp>=3.9.0

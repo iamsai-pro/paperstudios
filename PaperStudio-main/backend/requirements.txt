@@ -1,0 +1,87 @@
+#
+# PaperStudio – optional Python tooling requirements (backend/scripts)
+#
+# Python version: 3.9+ required (3.10+ recommended).
+#
+# NOTE:
+# - The core app is Node.js/TypeScript; Python is OPTIONAL.
+# - LaTeX compilers (pdflatex/xelatex) are system packages, not Python packages.
+#   Install TeX Live/MiKTeX separately on your OS or via Docker.
+#
+# Installation (from backend folder):
+#   pip install -r requirements.txt
+#   or for development:
+#   pip install -r requirements.txt --upgrade
+#
+# ============================================================================
+# MOBILE-COMPATIBLE LaTeX COMPILATION OPTIONS
+# ============================================================================
+# For mobile device support, use web-based LaTeX compilation services:
+#
+# 1. OVERLEAF CLSI (Recommended for Mobile)
+#    - Web-based LaTeX compilation service
+#    - Works on mobile devices via API
+#    - Setup: Set USE_OVERLEAF_CLSI=true and OVERLEAF_CLSI_URL in .env
+#    - Self-hosted: https://github.com/overleaf/clsi
+#    - Cloud: Use Overleaf's API (requires account)
+#
+# 2. LaTeX.Online API
+#    - Free web service for LaTeX compilation
+#    - Mobile-friendly REST API
+#    - No installation required
+#    - API: https://latexonline.cc/api/compile
+#
+# 3. ShareLaTeX/Overleaf API
+#    - Commercial service with mobile support
+#    - Requires API key and subscription
+#    - Most reliable for production
+#
+# 4. latex.js (Client-side, Limited) — Node.js dependency, not a Python package
+#    - JavaScript-based LaTeX renderer; install with: npm install latex.js
+#    - See README or package.json for Node dependencies.
+#
+# This file lists Python packages only (pip install -r requirements.txt).
+# Current implementation supports:
+# - Local pdflatex (desktop/server only)
+# - Overleaf CLSI (mobile-compatible via web API)
+#
+# To enable mobile compilation, configure Overleaf CLSI in backend/.env:
+#   USE_OVERLEAF_CLSI=true
+#   OVERLEAF_CLSI_URL=http://your-clsi-server:3013
+# ============================================================================
+#
+
+########## Core utilities ##########
+python-dotenv==1.0.1          # Load .env files for helper scripts
+requests==2.32.3              # HTTP client for API calls to backend/Supabase
+
+########## LaTeX-related tooling ##########
+pylatex==1.4.2                # Generate LaTeX documents from Python scripts
+latexcodec==3.0.0             # Better Unicode handling for LaTeX text encoding
+
+########## PDF processing (if needed for Python scripts) ##########
+PyPDF2==3.0.1                 # PDF manipulation and text extraction
+pdfplumber==0.11.0            # Advanced PDF text extraction with layout analysis
+
+########## Data processing / scripts (optional) ##########
+pandas==2.2.3                 # Data analysis and manipulation
+psycopg2-binary==2.9.10       # Direct Postgres access from Python scripts
+numpy==1.26.4                 # Numerical computing (dependency for pandas)
+
+########## API / Web scraping (optional) ##########
+beautifulsoup4==4.12.3        # HTML parsing for web scraping
+lxml==5.3.0                   # XML/HTML parser (faster alternative to html.parser)
+
+########## Dev / CLI helpers (optional) ##########
+rich==13.9.4                  # Beautiful terminal output and formatting
+typer==0.12.5                 # Build CLI applications with type hints
+click==8.1.7                  # Alternative CLI framework
+
+########## Testing / Quality (optional) ##########
+pytest==8.3.3                 # Testing framework
+black==24.8.0                  # Code formatter
+flake8==7.1.1                  # Linting tool
+
+########## Async / Concurrency (optional) ##########
+aiohttp==3.10.11              # Async HTTP client for concurrent API calls
+# Note: asyncio is built into Python 3.7+, no need to install

@@ -1,0 +1,2 @@
+# Ignore backend — Netlify deploys frontend only
+backend/

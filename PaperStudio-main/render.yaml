@@ -1,0 +1,21 @@
+# Render Blueprint – PaperStudio backend only
+# Deploy from Dashboard: New > Blueprint, connect repo, then set env vars in the service.
+# See DEPLOYMENT.md for required environment variables.
+
+services:
+  - type: web
+    name: paperstudio-backend
+    runtime: node
+    region: oregon
+
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+
+    healthCheckPath: /health
+
+    # Set these in Render Dashboard > Service > Environment (or use envVarGroups):
+    # DATABASE_URL, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, JWT_SECRET or SUPABASE_JWT_SECRET
+    # GEMINI_API_KEY (required for generation/chat)
+    # FRONTEND_URL (your frontend origin, e.g. https://yourapp.netlify.app)
+    # Optional: MINIO_*, RESEND_API_KEY, INVITE_FROM_EMAIL, etc.

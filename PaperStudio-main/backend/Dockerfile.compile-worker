@@ -1,0 +1,27 @@
+# Dockerfile for LaTeX compilation worker with sandboxing
+FROM texlive/texlive:latest
+
+# Install security tools
+RUN apt-get update && apt-get install -y \
+    --no-install-recommends \
+    apparmor \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user for compilation
+RUN useradd -m -u 1000 compiler && \
+    mkdir -p /work && \
+    chown compiler:compiler /work
+
+# Set working directory
+WORKDIR /work
+
+# Drop to non-root user
+USER compiler
+
+# Healthcheck
+HEALTHCHECK --interval=30s --timeout=3s \
+  CMD pdflatex --version || exit 1
+
+# Default command (overridden by docker run)
+CMD ["pdflatex", "--version"]
+

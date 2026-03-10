@@ -1,0 +1,83 @@
+PROPRIETARY SOFTWARE LICENSE
+
+Copyright (c) 2024 PaperStudio. All Rights Reserved.
+
+NOTICE: This software and its associated methodology, algorithms, and 
+implementation techniques (collectively, the "Software") are proprietary 
+and confidential. Unauthorized use, copying, modification, distribution, 
+or reverse engineering is strictly prohibited.
+
+TERMS AND CONDITIONS:
+
+1. PROPRIETARY RIGHTS
+   The Software, including but not limited to:
+   - The multi-phase content retrieval methodology (API-first approach with 
+     conditional open-access scraping)
+   - The PDF parsing and text extraction pipeline
+   - The scholarly database integration architecture
+   - The HTML/XML parsing implementation using cheerio
+   - All algorithms, data structures, and processing techniques
+   
+   are the exclusive property of PaperStudio and are protected by copyright, 
+   trade secret, and other intellectual property laws.
+
+2. RESTRICTIONS
+   You are expressly prohibited from:
+   a) Using, copying, modifying, or distributing the Software or any portion 
+      thereof without explicit written authorization
+   b) Reverse engineering, decompiling, or disassembling the Software
+   c) Creating derivative works based on the Software or its methodology
+   d) Using the Software's methodology, algorithms, or implementation 
+      techniques in any other software or service
+   e) Removing or altering any proprietary notices or labels on the Software
+   f) Sharing, publishing, or disclosing the Software or its methodology to 
+      any third party
+
+3. PATENT PROTECTION
+   The methodology and techniques implemented in this Software may be subject 
+   to patent protection. Any use of these methodologies, whether in whole or 
+   in part, without proper licensing constitutes patent infringement.
+
+4. TRADE SECRET
+   The Software contains trade secrets and confidential proprietary information. 
+   The specific implementation of the multi-phase content retrieval system, 
+   including the order of API calls, fallback mechanisms, and content parsing 
+   techniques, are considered trade secrets.
+
+5. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, 
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+6. LIMITATION OF LIABILITY
+   IN NO EVENT SHALL PAPERSTUDIO OR ITS AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES 
+   OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, 
+   ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER 
+   DEALINGS IN THE SOFTWARE.
+
+7. ENFORCEMENT
+   Violation of these terms may result in:
+   - Legal action for copyright infringement
+   - Legal action for trade secret misappropriation
+   - Legal action for patent infringement
+   - Claims for damages and injunctive relief
+
+8. AUTHORIZED USE
+   This Software is provided for authorized use only. Any use of this Software 
+   must be explicitly authorized in writing by PaperStudio.
+
+9. EXPORT RESTRICTIONS
+   This Software may be subject to export control laws. You agree to comply 
+   with all applicable international and national laws that apply to the 
+   Software.
+
+10. TERMINATION
+    This license is effective until terminated. Your rights under this license 
+    will terminate automatically without notice if you fail to comply with any 
+    of its terms.
+
+For licensing inquiries, please contact: legal@paperstudio.app
+
+---
+This license is effective as of the date of first publication and applies to 
+all versions of the Software, including future updates and modifications.
